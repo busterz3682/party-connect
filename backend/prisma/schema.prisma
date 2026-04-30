@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Party {
+  id        String   @id @default(uuid())
+  name      String
+  status    PartyStatus @default(PENDING)
+  startTime DateTime?
+  endTime   DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+}
+
+enum PartyStatus {
+  PENDING
+  ACTIVE
+  FINISHED
+}
+
+model User {
+  id              String   @id @default(uuid())
+  partyId         String
+  nickname        String
+  nicknameChanges Int      @default(3)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  party           Party    @relation(fields: [partyId], references: [id])
+  
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+
+  sentInteractions     Interaction[] @relation("SentInteractions")
+  receivedInteractions Interaction[] @relation("ReceivedInteractions")
+
+  @@unique([partyId, nickname])
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  senderId   String
+  receiverId String
+  content    String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id])
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id])
+}
+
+model Interaction {
+  id         String          @id @default(uuid())
+  senderId   String
+  receiverId String
+  type       InteractionType
+  createdAt  DateTime        @default(now())
+
+  sender     User     @relation("SentInteractions", fields: [senderId], references: [id])
+  receiver   User     @relation("ReceivedInteractions", fields: [receiverId], references: [id])
+}
+
+enum InteractionType {
+  CUPID
+  LIKE
+}

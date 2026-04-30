@@ -1,0 +1,33 @@
+# 프로젝트 구현 Task (Node.js + Prisma)
+
+- [x] **Phase 1: 프로젝트 초기화 및 환경 세팅**
+  - [x] 프론트엔드(Next.js) 폴더 생성 및 초기화
+  - [x] 백엔드(NestJS) 폴더 생성 및 초기화
+  - [x] Prisma 초기화 및 PostgreSQL 연결 세팅
+- [x] **Phase 2: DB 스키마 설계 및 마이그레이션**
+  - [x] Prisma Schema 작성 (Party, User, Message, Interaction 모델)
+  - [x] DB 마이그레이션 (`prisma db push`) 및 Supabase 클라우드 DB 연결 완료
+  - [x] Prisma 7 Driver Adapter 패턴 적용 (`@prisma/adapter-pg`)
+  - [x] Seed 데이터 생성 (테스트용 파티: `default-party-id`)
+- [x] **Phase 3: 백엔드 API 및 WebSocket 구현**
+  - [x] PrismaService (Global Module) - DB 연결 관리
+  - [x] UsersModule - 유저 참여(`POST /users/join`), 조회(`GET /users/:id`)
+  - [x] PartiesModule - 파티 생성(`POST /parties`), 조회(`GET /parties/:id`), 상태변경(`PATCH /parties/:id/status`)
+  - [x] InteractionsModule - 쪽지 전송(`POST /interactions/message`), 호감도 전송(`POST /interactions/heart`)
+  - [x] EventsGateway (Socket.io) - 실시간 알림 전송 (`new-message`, `new-interaction` 이벤트)
+  - [x] CORS 설정 완료
+  - [ ] 큐피트/호감도 횟수 차감 처리 (동시성 제어)
+  - [ ] 실시간 호감도 랭킹 산정 로직
+- [x] **Phase 4: 프론트엔드 UI/UX 구현 (모바일 최적화)**
+  - [x] 디자인 시스템 구축 (다크 모드, 글래스모피즘, 애니메이션)
+  - [x] 메인 참여 페이지 (닉네임 입력 → 파티 입장)
+  - [x] 실시간 대시보드 (쪽지/호감도 알림 수신)
+  - [x] 참가자 목록 모달 (호감/쪽지 보내기 버튼)
+  - [x] 쪽지 보내기 모달 (참가자 선택 → 내용 작성 → 전송)
+  - [x] Socket.io 클라이언트 연동 (useSocket 커스텀 훅)
+  - [x] sessionStorage 기반 탭별 독립 세션 관리
+  - [ ] QR 코드 기반 파티 참여 흐름
+- [ ] **Phase 5: 관리자 대시보드 구현**
+  - [ ] 파티 설정 및 실시간 모니터링 웹 UI 구현 (Secret Key 인증)
+- [ ] **Phase 6: 통합 테스트 및 검수**
+  - [ ] 핵심 기능(기능명세서 기준) 동작 테스트 및 횟수 제한 정상 동작 확인
